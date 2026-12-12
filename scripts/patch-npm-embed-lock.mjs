@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * `@semantic-release/npm` hängt `npm` (CLI) an; darin liegen brace-expansion/picomatch
+ * `@semantic-release/npm` hängt `npm` (CLI) an; darin liegen brace-expansion, picomatch und tar
  * als gebündelte (`inBundle`) Versionen, die npm audit meldet und die `npm audit fix`
  * nicht ersetzen kann. Dieses Skript schreibt im package-lock.json feste Registry-Einträge
  * für die betroffenen Pfade (GHSA-f886, GHSA-3v7f / GHSA-c2c7), inkl. `node_modules/npm/node_modules/…`.
@@ -71,6 +71,24 @@ const PATCH = {
     funding: {
       url: "https://github.com/sponsors/jonschlinkert"
     }
+  },
+  "node_modules/npm/node_modules/tar": {
+    version: "7.5.24",
+    resolved: "https://registry.npmjs.org/tar/-/tar-7.5.24.tgz",
+    integrity:
+      "sha512-to/OxuCk5DeVONcjjODT7aeoRq5NIPPlfPc0tNML+wLlnf6u5BcJz97Uukv3pT3jzorkFhUevylkAiBr+ZmV2w==",
+    dev: true,
+    license: "BlueOak-1.0.0",
+    dependencies: {
+      "@isaacs/fs-minipass": "^4.0.0",
+      "chownr": "^3.0.0",
+      "minipass": "^7.1.2",
+      "minizlib": "^3.1.0",
+      "yallist": "^5.0.0"
+    },
+    engines: {
+      node: ">=18"
+    },
   },
   "node_modules/npm/node_modules/ip-address": {
     version: "10.7.5",
